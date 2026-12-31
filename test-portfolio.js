@@ -22,17 +22,22 @@ for(const [width,height] of [[1440,900],[390,844],[320,700],[820,900]]){
  await page.screenshot({path:'test-results/site'+width+'.jpg'});
  for(let i=0;i<6;i++){
   await page.locator('#preview').evaluate(img=>img.decode());
-  assert.equal(await page.locator('.counter b').innerText(),'0'+(i+1));
+
+  assert.equal(await page.locator('#rail [aria-pressed=true] small').innerText(),'0'+(i+1));
   assert(await page.evaluate(()=>document.body.scrollWidth<=innerWidth&&document.querySelector('h1').scrollWidth<=document.querySelector('h1').clientWidth+4),'Overflow '+width+' '+i);
-  if(width===1440){
+  if(width===1440||width===390){
    await page.click('#open');
-   for(let j=0;j<(i?4:2);j++){
+   await page.click('#play');
+   for(let j=0;j<(i?4:10);j++){
     await page.locator('#large').evaluate(img=>img.decode());
+    if(!i&&j===3)await page.screenshot({path:'test-results/player'+width+'.jpg'});
+    assert((await page.locator('#step').textContent()).includes(String(j+1).padStart(2,'0')));
     await page.keyboard.press('ArrowRight');
    }
+   await page.click('#zoom');
    await page.keyboard.press('Escape');
   }
-  await page.click('.controls .next');
+  await page.click('.sectionTitle .next');
  }
 }
 assert.deepEqual(errors,[]);

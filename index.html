@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Karabo Moleko — Software Engineer</title>
 <meta name="description" content="Karabo Moleko’s engineering portfolio. Explore quantitative research software, mobile apps and cloud platforms built in Johannesburg.">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="style.css">
 <script defer src="gallery.js"></script>
-<script defer src="portfolio.js"></script>
+<script defer src="projects.js"></script><script defer src="portfolio.js"></script><script defer src="cv.js"></script>
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -21,28 +21,23 @@
 <a class="identity" href="#work">
 <svg viewBox="0 0 58 38" aria-hidden="true"><path fill="currentColor" stroke="none" d="M0 2h7v15L20 2h9L14 19l14 17h-9L7 21v15H0zM23 17 35 2l8 14L51 2h7v34h-7V15l-8 14-9-15-5 6v10z"/></svg>
 <span>Karabo Moleko<small>Software Engineer</small></span></a>
-<nav><a href="#work" aria-current="location">Work</a><a href="#about">About</a><a href="#education">Education</a></nav>
+<nav><a href="#work" aria-current="location">Projects</a><a href="#about">About</a><a href="#education">Education</a></nav>
 <a class="outline" href="Karabo-Moleko-CV.pdf" download><svg><use href="#download"/></svg>Download CV</a>
 </header>
+
 <div class="stage">
 <div class="copy" aria-live="polite">
-<div class="label" id="field"></div>
-<h1></h1>
-<p id="summary"></p>
-<div id="stack"></div>
-<div class="actions"><button class="primary" id="open">View project <svg class="up"><use href="#arrow"/></svg></button>
-<button id="screens"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 17 6-6 5 5 3-3 4 4"/><circle cx="16" cy="9" r="1"/></svg>Screenshots</button></div>
+<div class="label" id="field"></div><h1></h1><p id="summary"></p><div id="stack"></div>
+<div class="actions"><button class="primary" id="open"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l13-8z"/></svg>Play walkthrough</button>
+<button id="details">Project details <svg class="up"><use href="#arrow"/></svg></button></div>
 </div>
 <div class="visual">
-<button class="device" aria-label="Enlarge project screenshot"><span class="lid"><img id="preview" alt=""></span><span class="base"></span></button>
+<button class="deck" aria-label="Explore slides"><span class="sheet"></span><span class="sheet"></span><span class="glass"><img id="preview" alt=""></span></button>
+<div class="preview-controls"><button class="prev circle" aria-label="Previous slide"><svg><use href="#arrow"/></svg></button><div><span id="current"></span><div id="dots"></div></div><button class="next circle" aria-label="Next slide"><svg><use href="#arrow"/></svg></button></div>
 </div>
 </div>
-<div class="controls">
-<button class="circle prev" aria-label="Previous project"><svg><use href="#arrow"/></svg></button>
-<button class="circle next" aria-label="Next project"><svg><use href="#arrow"/></svg></button>
-<div class="counter"><b></b> / 06</div>
+<div class="sectionTitle"><div class="label">Selected projects</div><div class="rule"></div><button class="circle prev" aria-label="Previous project"><svg><use href="#arrow"/></svg></button><button class="circle next" aria-label="Next project"><svg><use href="#arrow"/></svg></button></div>
 <div id="rail"></div>
-</div>
 </section>
 <section id="about">
 <div><div class="label">About me</div><h2>Karabo Moleko</h2>
@@ -58,11 +53,13 @@
 </section>
 <footer>© Karabo Moleko <a href="#work">Back to work ↑</a></footer>
 </main>
+
 <dialog aria-labelledby="title">
 <div class="bar"><h2 id="title"></h2><button class="circle" id="close" aria-label="Close">×</button></div>
-<div id="detail"></div>
-<img id="large" alt="">
-<div class="bar"><button class="circle prev" aria-label="Previous screenshot"><svg><use href="#arrow"/></svg></button><span id="caption" aria-live="polite"></span><button class="circle next" aria-label="Next screenshot"><svg><use href="#arrow"/></svg></button></div>
-</dialog>
-<article id="cv"></article>
-</body></html>
+<div class="presentation">
+<button id="zoom" aria-label="Zoom screenshot"><img id="large" alt=""></button>
+<aside><div class="label" id="step"></div><h3 id="caption"></h3><p id="explain"></p><div id="detail"></div>
+<div class="playbar"><button class="circle prev" aria-label="Previous screen"><svg><use href="#arrow"/></svg></button><button class="primary" id="play"></button><button class="circle next" aria-label="Next screen"><svg><use href="#arrow"/></svg></button></div>
+<div class="timer"><div></div></div></aside></div>
+<div id="strip"></div></dialog>
+<article id="cv"></article></body></html>

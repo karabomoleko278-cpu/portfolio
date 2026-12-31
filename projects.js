@@ -1,28 +1,26 @@
 const $ = selector => document.querySelector(selector);
 const projects = [
   {
-    name:'TBBFX Intelligence', short:'TBBFX', title:['TBBFX','Intelligence'],
+    ...gallery[0], short:'Nexis', title:['Nexis','Capital Core'], field:'Digital lending',
+    stack:['TypeScript','Next.js','Firestore','Firebase Auth'],
+    summary:'A lending platform where borrowers can estimate monthly payments and lenders can review applications against underwriting rules.',
+    detail:'A repayment schedule separates principal and interest for each period. Reviewers can follow an application from the underwriting queue to the loan ledger.'
+  },
+  {
+    id:'tbbfx', name:'TBBFX Intelligence', short:'TBBFX', title:['TBBFX','Intelligence'],
     field:'Quantitative trading', stack:['JavaScript','Python','FastAPI','Lightweight Charts'],
     summary:'A quantitative research terminal for tracking market activity, mapping global events and testing trading strategies against historical data.',
     detail:'The terminal combines MetaTrader 5 data with listed options, reference trades and economic events. Python and FastAPI serve research data to the JavaScript interface. Lightweight Charts renders price history. These are saved research and demo screens.',
     shots: [
       ['stream.png','Realtime Stream','The candlesticks trace EUR/USD at 15-minute intervals. The bars below count broker ticks, while the table shows estimated options exposure at each strike.'],
-      ['microstructure-dom.jpg','Microstructure & DOM','Compare bid and ask quotes across six instruments. The depth panel distinguishes quoted prices from available order sizes, which this feed does not supply.'],
       ['order-flow.jpg','Order Flow','The Order Flow Audit groups executed trades by price. Compare aggressive buys and sells on the left with individual trades on the right.'],
       ['ssvi-surface.jpg','SSVI Surface Fit','The surface models implied volatility across strikes and expiries. The smile chart compares the fitted curve with observed options quotes, including quotes set aside for testing.'],
       ['macro-map.jpg','Macro Map','The Macro Regime Map connects economic events and news to regions. Select an instrument in the terminal to see which events may affect it.'],
-      ['hrp-blotter.jpg','HRP Blotter','Hierarchical risk parity groups instruments with similar returns. The branches show the clusters used to distribute portfolio risk, and the table shows the resulting weights.'],
       ['risk-covariance.jpg','Risk & Covariance','The matrix shows which instruments move together. The model uses a Ledoit–Wolf covariance estimate to reduce noise in the 60-session sample.'],
       ['execution-logs.jpg','Execution Logs','The demo trade record puts entry, exit, stop and target on one line. This helps reconcile the recorded fill with the intended trade.'],
       ['backtest-matrix.jpg','Backtest Matrix','Each row tests a strategy variant on historical data. Read trade count and drawdown alongside returns. The status column flags variants that failed validation.'],
       ['limits.jpg','Portfolio Limits','The final check compares account usage with broker rules for margin and pending orders. This demo shows the thresholds and remaining headroom.']
     ].map(([file,...rest])=>['assets/screenshots/tbbfx/'+file,...rest])
-  },
-  {
-    ...gallery[0], short:'Nexis', title:['Nexis','Capital Core'], field:'Digital lending',
-    stack:['TypeScript','Next.js','Firestore','Firebase Auth'],
-    summary:'A lending platform where borrowers can estimate monthly payments and lenders can review applications against underwriting rules.',
-    detail:'A repayment schedule separates principal and interest for each period. Reviewers can follow an application from the underwriting queue to the loan ledger.'
   },
   {
     ...gallery[1], short:'Smart-X', title:['Smart-X','IoT Mesh'], field:'Connected devices',

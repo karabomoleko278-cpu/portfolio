@@ -1,22 +1,25 @@
 const modal=$('dialog'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const pad=n=>String(n).padStart(2,'0');
-const colors=['#bb9aff','#68ddd0','#7caeff','#ffb574','#f18fcc','#89e396'];
+const colors=['#68ddd0','#bb9aff','#7caeff','#ffb574','#f18fcc','#89e396'];
 const icons=[
- 'M3 19V12M9 19V8M15 19v-6M21 19V4M2 8l7-5 6 5 7-6',
  'M2 8l10-6 10 6H2zm3 4v6m7-6v6m7-6v6M2 22h20',
+ 'M3 19V12M9 19V8M15 19v-6M21 19V4M2 8l7-5 6 5 7-6',
  'M12 2 2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5',
  'M2 8h20v13H2zM8 8V4h8v4M2 12l10 3 10-3M12 14v3',
  'M12 2 3 6v6q0 6 9 10 9-4 9-10V6zM9 12l2 2 4-5',
  'M4 19Q0 5 21 3q1 18-14 16M2 22l13-12'
 ];
 const stories=[
- [['Repayment calculator','Change the loan amount and repayment term to see the estimated monthly instalment.'],['Loan comparison','The revised estimate shows how changing the principal affects the monthly payment.'],['Underwriting queue','Reviewers can prioritise applications that need an exception or a closer look.'],['Audit dashboard','The compliance view brings review activity and audit records together.']],
+ [['Loan origination portal','Borrowers can start a loan calculation, while underwriters can open their application queue.'],['Loan comparison','The revised estimate shows how changing the principal affects the monthly payment.'],['Underwriting queue','Reviewers can prioritise applications that need an exception or a closer look.'],['Debit order batches','Collections staff select a date, review the instalments in the batch and download the payment file.']],
  [['Hardware override','An operator checks the proposed device change and its risks before confirming an override.'],['Gateway overview','The dashboard groups devices and sensor trends for a single gateway.'],['Command stream','Alerts sit beside device controls so an operator can investigate a reading before responding.'],['Predictive monitoring','Trend charts put recent sensor activity in context for the team investigating an alert.']],
  [['Workspace access','Clients and service providers enter the marketplace through a shared sign-in screen.'],['Service catalogue','Clients filter technical services by category and compare available offers.'],['Order history','The client ledger ties bookings to payment and escrow records.'],['Provider earnings','The provider dashboard separates earnings from work that is still in progress.']],
  [['Account overview','The home screen puts available funds, recent activity and budget progress in one place.'],['Category budgets','Set a monthly limit for each category and see how much is left.'],['Accounts','Separate accounts keep balances organised for everyday spending.'],['Spending report','Compare spending against the monthly budget and identify the largest categories.']],
  [['Recycling dashboard','Residents track progress toward their next reward and check recent deposits.'],['Resident sign-in','The welcome screen offers a choice of sign-in methods and languages.'],['Collection map','Residents can find nearby depots and see which materials each location accepts.'],['Reward wallet','A redeemed reward produces a barcode for the resident to present at checkout.']]
 ];
-projects.slice(1).forEach((p,i)=>p.shots=p.shots.map(([src],j)=>[src,...stories[i][j]]));
+projects.forEach(p=>{
+ const i=gallery.findIndex(item=>item.id===p.id);
+ if(i>=0)p.shots=p.shots.map(([src],j)=>[src,...stories[i][j]]);
+});
 let active=0, frame=0, playing=false, clock, overview=false;
 const project=()=>projects[active];
 const animate=(el,keyframes,duration=550)=>{
@@ -59,7 +62,7 @@ function show(i){
  const p=project(),n=p.shots.length;
  frame=(i+n)%n;
  const [url,name,description]=p.shots[frame];
- $('.deck').classList.toggle('cover',!active&&!frame);
+ $('.deck').classList.toggle('cover',p.id==='tbbfx'&&!frame);
  $('#preview').src=url;
  $('#preview').alt=p.name+' — '+name;
  $('#current').textContent=pad(frame+1)+' / '+pad(n)+'   ·   '+name;

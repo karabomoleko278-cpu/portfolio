@@ -28,7 +28,17 @@ for(const [width,height] of [[1440,900],[390,844],[320,700],[820,900]]){
   if(width===1440||width===390){
    await page.click('#open');
    await page.click('#play');
-   for(let j=0;j<(i?4:10);j++){
+   const count=i===1?8:4;
+   assert.equal(await page.locator('#strip button').count(),count);
+   const expected=[
+    ['nexis-01-portal.png','nexis-02-amortization-schedule.png','nexis-03-underwriting-rules.png','nexis-04-debit-batches.png'],
+    ['stream.png','order-flow.jpg','ssvi-surface.jpg','macro-map.jpg','risk-covariance.jpg','execution-logs.jpg','backtest-matrix.jpg','limits.jpg']
+   ];
+   if(i<2){
+    assert.equal(await page.locator('#title').textContent(),['Nexis Capital Core','TBBFX Intelligence'][i]);
+    assert.deepEqual(await page.locator('#strip img').evaluateAll(imgs=>imgs.map(img=>img.src.split('/').pop())),expected[i]);
+   }
+   for(let j=0;j<count;j++){
     await page.locator('#large').evaluate(img=>img.decode());
     if(!i&&j===3)await page.screenshot({path:'test-results/player'+width+'.jpg'});
     assert((await page.locator('#step').textContent()).includes(String(j+1).padStart(2,'0')));

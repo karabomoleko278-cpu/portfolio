@@ -5,8 +5,8 @@ const gallery = [
     "link": "https://nexis-capital-core.web.app",
     "shots": [
       [
-        "assets/screenshots/nexis/nexis-01-loan-calculator.png",
-        "Loan Calculator"
+        "assets/screenshots/nexis/nexis-01-portal.png",
+        "Loan origination portal"
       ],
       [
         "assets/screenshots/nexis/nexis-02-amortization-schedule.png",
@@ -17,8 +17,8 @@ const gallery = [
         "Underwriting Queue"
       ],
       [
-        "assets/screenshots/nexis/nexis-04-firestore-ledger.png",
-        "Firestore Ledger"
+        "assets/screenshots/nexis/nexis-04-debit-batches.png",
+        "Debit order batches"
       ]
     ]
   },

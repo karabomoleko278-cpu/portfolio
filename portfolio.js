@@ -141,6 +141,7 @@ document.querySelectorAll('.prev,.next').forEach(b=>b.onclick=()=>{
  else move(direction);
 });
 document.addEventListener('keydown',e=>{
+ if(location.hash==="#cv")return;
  if(e.altKey||e.metaKey||e.ctrlKey)return;
  if(e.key==='ArrowRight')move(1);
  if(e.key==='ArrowLeft')move(-1);

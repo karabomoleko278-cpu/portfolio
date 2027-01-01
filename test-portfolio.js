@@ -12,10 +12,21 @@ page.on('requestfailed',r=>errors.push(r.url()));
 fs.mkdirSync('test-results',{recursive:true});
 await page.goto(process.argv.slice(2).find(arg=>arg.startsWith('http'))||pathToFileURL(process.cwd()+'/index.html').href);
 await page.evaluate(()=>document.fonts.ready);
+await page.click('nav a[href="#cv"]');
+await page.waitForSelector('#profile');
+assert.match(await page.innerText('#profile'),/Gubis Securities/);
+assert.doesNotMatch(await page.innerText('#profile'),/distinction|obtained mark|student result/i);
+for(const width of [320,390,1120]){
+ await page.setViewportSize({width,height:840});
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+}
+await page.evaluate(()=>document.fonts.ready);
 if(process.argv.includes('--pdf')){
- const pdf=await page.pdf({path:'Karabo-Moleko-CV.pdf',preferCSSPageSize:true});
+ const pdf=await page.pdf({path:'Karabo-Moleko-CV.pdf',preferCSSPageSize:true,printBackground:true});
  assert.equal(pdf.toString('latin1').match(/\/Type \/Page\b/g).length,1);
 }
+await page.click('.cv-tools a[href="#about"]');
+await page.click('footer a[href="#work"]');
 for(const [width,height] of [[1440,900],[390,844],[320,700],[820,900]]){
  await page.setViewportSize({width,height});
  await page.waitForTimeout(180);

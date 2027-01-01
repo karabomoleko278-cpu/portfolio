@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="base.css"><link rel="stylesheet" href="style.css">
 <script defer src="gallery.js"></script>
 <script defer src="projects.js"></script><script defer src="portfolio.js"></script><script defer src="cv.js"></script>
+<link rel="stylesheet" href="cv.css">
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -21,7 +22,7 @@
 <a class="identity" href="#work">
 <svg viewBox="0 0 58 38" aria-hidden="true"><path fill="currentColor" stroke="none" d="M0 2h7v15L20 2h9L14 19l14 17h-9L7 21v15H0zM23 17 35 2l8 14L51 2h7v34h-7V15l-8 14-9-15-5 6v10z"/></svg>
 <span>Karabo Moleko<small>Software Engineer</small></span></a>
-<nav><a href="#work" aria-current="location">Projects</a><a href="#about">About</a><a href="#education">Education</a></nav>
+<nav><a href="#work" aria-current="location">Projects</a><a href="#about">About</a><a href="#education">Education</a><a href="#cv">View CV</a></nav>
 <a class="outline" href="Karabo-Moleko-CV.pdf" download><svg><use href="#download"/></svg>Download CV</a>
 </header>
 
@@ -41,13 +42,14 @@
 </section>
 <section id="about">
 <div><div class="label">About me</div><h2>Karabo Moleko</h2>
-<p>I’m a software engineer based in Johannesburg, South Africa. I build mobile apps, web interfaces and the services behind them. My projects range from offline recycling tools to dashboards for testing trading strategies.</p>
+<p>I’m a software engineer based in Johannesburg, South Africa. I build mobile apps, web interfaces and the services behind them. During a two-and-a-half-month internship at Gubis Securities, I helped deploy backend functions for the company website.</p>
 <a class="outline" href="https://github.com/karabomoleko278-cpu">GitHub <svg class="up"><use href="#arrow"/></svg></a>
-<button class="outline" id="copyCV">Copy CV</button></div>
+<a href="#cv" class="outline">View CV</a>
+<button class="outline" id="copyCV" data-copy>Copy CV</button></div>
 <div id="education"><div class="label">Education</div>
 <h2>Emeris Sandton</h2>
-<h3>Degree in Mobile Applications and Development</h3>
-<p>Completed final year with <strong>3 distinctions</strong>. Awaiting graduation between late April and May.</p>
+<h3>Bachelor of Computer and Information Sciences in Application Development</h3>
+<p>Completed final year. Awaiting graduation between late April and May.</p>
 <h3>Higher Certificate in Mobile Applications and Development</h3>
 <p>Completed at Emeris Sandton.</p></div>
 </section>
@@ -62,4 +64,44 @@
 <div class="playbar"><button class="circle prev" aria-label="Previous screen"><svg><use href="#arrow"/></svg></button><button class="primary" id="play"></button><button class="circle next" aria-label="Next screen"><svg><use href="#arrow"/></svg></button></div>
 <div class="timer"><div></div></div></aside></div>
 <div id="strip"></div></dialog>
-<article id="cv"></article></body></html>
+<section id="cv" aria-label="Curriculum vitae" tabindex="-1">
+<div class="cv-tools">
+<a href="#about">← Portfolio</a>
+<button data-copy>Copy CV</button>
+<a href="Karabo-Moleko-CV.pdf" download>Download PDF</a>
+</div>
+<article id="profile">
+<div class="mast">
+<h2>Karabo Moleko</h2>
+<p class="headline">Software Engineer <span> / </span> Backend, Web &amp; Mobile Development</p>
+<p>Johannesburg, South Africa</p>
+<div class="contacts"><a href="https://karabomoleko278-cpu.github.io/portfolio/#about">karabomoleko278-cpu.github.io/portfolio/#about</a> <a href="https://github.com/karabomoleko278-cpu">github.com/karabomoleko278-cpu</a></div>
+</div>
+<section><h3>About</h3>
+<p>I build web and mobile applications that help people make sense of financial and operational data. My projects range from a loan calculator that shows borrowers how a repayment term affects monthly costs to a research terminal that compares trading strategies against historical data.</p>
+<p>I’m particularly interested in how backend services support the people using an app. In EcoLoop SA, for example, residents can record recycling drop-offs offline and sync them when their connection returns.</p></section>
+<section><h3>Experience</h3>
+<h4>Junior Intern <span>· Gubis Securities</span> <span class="duration">2½ months</span></h4>
+<p>Helped the team deploy server-side functions for the company website by uploading backend code to its hosting environment.</p></section>
+<section><h3>Technical skills</h3>
+<dl>
+<dt>Languages</dt><dd>TypeScript, JavaScript, Python, C#, Kotlin</dd>
+<dt>Web &amp; backend</dt><dd>Next.js, Node.js, Express, FastAPI, .NET, Blazor, REST APIs</dd>
+<dt>Mobile</dt><dd>Android, Jetpack Compose, .NET MAUI, Room</dd>
+<dt>Data &amp; tools</dt><dd>Firestore, MongoDB, SQLite, Firebase Authentication, Docker, Git</dd>
+</dl></section>
+<section><h3>Selected projects</h3>
+<p><b>Nexis Capital Core</b> — Built a lending portal with TypeScript and Next.js. Borrowers can estimate instalments, while staff can review applications and prepare debit order batches.</p>
+<p><b>TBBFX Intelligence</b> — Combined Python and FastAPI with JavaScript charts to explore market activity, compare backtests and examine how instruments move together.</p>
+<p><b>Smart-X IoT Mesh</b> — Used C# and Blazor to display device connections, sensor readings and alerts so operators can trace unusual activity to a device.</p>
+<p><b>HustleHub</b> — Developed a service marketplace with Node.js, Express and MongoDB to track bookings, payments and provider earnings.</p>
+<p><b>VaultQuest</b> — Used .NET MAUI and SQLite to track spending against budgets and estimate how long an account balance will last.</p>
+<p><b>EcoLoop SA</b> — Built an Android recycling app with Kotlin and Room that checks depot locations, stores offline records and issues reward vouchers.</p></section>
+<section><h3>Education <span> / Emeris Sandton</span></h3>
+<h4>Bachelor of Computer and Information Sciences in Application Development</h4>
+<p>Final year completed. Awaiting graduation between late April and May.</p>
+<h4>Higher Certificate in Mobile Applications and Development</h4>
+<p>Completed.</p></section>
+</article>
+</section>
+</body></html>

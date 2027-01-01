@@ -2,7 +2,8 @@ const gallery = [
   {
     "id": "nexis",
     "name": "Nexis Capital Core",
-    "link": "https://nexis-capital-core.web.app",
+    "website": "https://nexis-capital-core.web.app",
+    "readme": "https://github.com/EMGPSD/insy7315-g2-2026-insy7315-2026-project-st10335129#readme",
     "shots": [
       [
         "assets/screenshots/nexis/nexis-01-portal.png",
@@ -25,7 +26,7 @@ const gallery = [
   {
     "id": "smartx",
     "name": "Smart-X IoT Mesh Ecosystem",
-    "link": "https://github.com/EMGPSD/insy7314-g2-2026-poe-part-2-group-15",
+    "readme": "https://github.com/EMGPSD/emgpsd-prog7312-group-2-2026-poe-final-st10335129#readme",
     "shots": [
       [
         "assets/screenshots/smartx/smartx-01-triage-dashboard.png",
@@ -48,7 +49,7 @@ const gallery = [
   {
     "id": "hustlehub",
     "name": "HustleHub Platform",
-    "link": "https://github.com/EMGPSD/prog7314-gr2-2026-prog7314-part-2-st10335129",
+    "readme": "https://github.com/EMGPSD/insy7314-g2-2026-poe-final-group-18#readme",
     "shots": [
       [
         "assets/screenshots/hustlehub/hustlehub-01-auth-jwt.png",
@@ -71,7 +72,7 @@ const gallery = [
   {
     "id": "vaultquest",
     "name": "VaultQuest Engine",
-    "link": "https://github.com/EMGPSD/prog731-g2-2026-poe-vaultquest-app-group-13.git",
+    "readme": "https://github.com/EMGPSD/prog7313-g2-2026-part2-budget-tracker-app-group-13#readme",
     "shots": [
       [
         "assets/screenshots/vaultquest/Screenshot_20261017_232751_VaultQuest.jpg",
@@ -94,7 +95,7 @@ const gallery = [
   {
     "id": "ecoloop",
     "name": "EcoLoop SA",
-    "link": "https://github.com/EMGPSD/insy7315-g2-2026-insy7315-2026-project-st10335129.git",
+    "readme": "https://github.com/EMGPSD/prog7314-gr2-2026-poe-final-group-15#readme",
     "shots": [
       [
         "assets/screenshots/ecoloop/Screenshot_20261017_233042_EcoLoop SA.jpg",

@@ -86,6 +86,42 @@ function show(i){
  animate($('#explain'),[{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}]);
  schedule();
 }
+let tourStart=0, touring=false;
+const finale=$('#finale');
+$('#constellation').innerHTML=icons.map((path,i)=>
+ '<svg style="--tone:'+colors[i]+';--i:'+i+'" viewBox="0 0 24 24"><path d="'+path+'"/></svg>').join('');
+function finishTour(){
+ playing=false;
+ touring=false;
+ schedule();
+ modal.classList.remove('zoomed');
+ modal.classList.add('finished');
+ finale.hidden=false;
+ $('#title').textContent='Walkthrough complete';
+ modal.scrollTop=0;
+ $('#finale h3').focus({preventScroll:true});
+}
+function advance(){
+ if(frame+1<project().shots.length)return show(frame+1);
+ const next=(active+1)%projects.length;
+ if(next===tourStart)return finishTour();
+ select(next);
+ setupTitle();
+}
+function resetFinale(){
+ finale.hidden=true;
+ modal.classList.remove('finished');
+}
+$('#replay').onclick=()=>{
+ resetFinale();
+ tourStart=0;
+ playing=touring=true;
+ overview=false;
+ select(0);
+ setupTitle();
+ $('#play').focus({preventScroll:true});
+};
+$('#finale a').onclick=()=>modal.close();
 function schedule(){
  clearTimeout(clock);
  $('#play').textContent=playing?'Ⅱ  Pause':'▶  Play';
@@ -93,27 +129,28 @@ function schedule(){
  bar.getAnimations().forEach(a=>a.cancel());
  if(!playing)return;
  if(!reduced.matches)bar.animate([{width:'0%'},{width:'100%'}],9500);
- clock=setTimeout(()=>{
-  if(frame===project().shots.length-1){
-   select(active+1);
-   setupTitle();
-  }else show(frame+1);
- },9500);
+ clock=setTimeout(advance,9500);
 }
 function setupTitle(){
  const p=project();
  $('#title').textContent=p.name;
- $('#detail').innerHTML='<p>'+p.detail+'</p><b>'+p.stack.join(' · ')+'</b>'+(p.link?'<a href="'+p.link+'" target="_blank" rel="noopener">'+(p.id==='nexis'?'Open website':'View repository')+' ↗</a>':'');
+ $('#detail').innerHTML='<p>'+p.detail+'</p><b>'+p.stack.join(' · ')+'</b>'+
+  (p.website?'<a href="'+p.website+'" target="_blank" rel="noopener">Open website ↗</a>':'')+
+  (p.readme?'<a href="'+p.readme+'" target="_blank" rel="noopener">Read project README ↗</a><small>School GitHub access may be required.</small>':'');
 }
 function openTour(play,details=false){
+ tourStart=active;
+ touring=play;
  playing=play;
  overview=details;
  setupTitle();
  modal.showModal();
- show(frame);
+ show(play?0:frame);
  modal.scrollTop=0;
 }
 function move(delta){
+ if(!finale.hidden)return;
+ if(modal.open&&touring&&delta===1)return advance();
  if(modal.open)show(frame+delta);
  else select(active+delta);
 }
@@ -121,13 +158,19 @@ $('#open').onclick=()=>openTour(true);
 $('#details').onclick=()=>openTour(false,true);
 $('.deck').onclick=()=>openTour(false);
 $('#play').onclick=()=>{
+ if(!touring){tourStart=active;touring=true}
  playing=!playing;
  overview=false;
  $('#detail').hidden=true;
  schedule();
 };
 $('#close').onclick=()=>modal.close();
-modal.onclose=()=>{playing=false;schedule();modal.classList.remove('zoomed')};
+modal.onclose=()=>{
+ playing=touring=false;
+ schedule();
+ modal.classList.remove('zoomed');
+ if(!finale.hidden){resetFinale();select(0)}
+};
 $('#zoom').onclick=()=>{
  playing=false;schedule();
  modal.classList.toggle('zoomed');
@@ -141,7 +184,7 @@ document.querySelectorAll('.prev,.next').forEach(b=>b.onclick=()=>{
  else move(direction);
 });
 document.addEventListener('keydown',e=>{
- if(location.hash==="#cv")return;
+ if(!finale.hidden||location.hash==="#cv")return;
  if(e.altKey||e.metaKey||e.ctrlKey)return;
  if(e.key==='ArrowRight')move(1);
  if(e.key==='ArrowLeft')move(-1);
@@ -155,7 +198,8 @@ for(const el of [$('.deck'),$('#zoom')]){
   const end=e.changedTouches[0],dx=end.clientX-start.clientX;
   if(Math.abs(dx)>Math.max(45,Math.abs(end.clientY-start.clientY))){
    e.preventDefault();
-   show(frame+(dx<0?1:-1));
+   if(modal.open)move(dx<0?1:-1);
+   else show(frame+(dx<0?1:-1));
   }
  };
 }

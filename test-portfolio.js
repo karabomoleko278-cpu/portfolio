@@ -14,7 +14,7 @@ await page.goto(process.argv.slice(2).find(arg=>arg.startsWith('http'))||pathToF
 await page.evaluate(()=>document.fonts.ready);
 await page.click('nav a[href="#cv"]');
 await page.waitForSelector('#profile');
-assert.match(await page.innerText('#profile'),/Gubis Securities/);
+assert.match(await page.innerText('#profile'),/Gubis Security Services/);
 assert.doesNotMatch(await page.innerText('#profile'),/distinction|obtained mark|student result/i);
 for(const width of [320,390,1120]){
  await page.setViewportSize({width,height:840});
@@ -53,7 +53,7 @@ for(const [width,height] of [[1440,900],[390,844],[320,700],[820,900]]){
     await page.locator('#large').evaluate(img=>img.decode());
     if(!i&&j===3)await page.screenshot({path:'test-results/player'+width+'.jpg'});
     assert((await page.locator('#step').textContent()).includes(String(j+1).padStart(2,'0')));
-    await page.keyboard.press('ArrowRight');
+    if(j<count-1)await page.keyboard.press('ArrowRight');
    }
    await page.click('#zoom');
    await page.keyboard.press('Escape');
@@ -61,6 +61,25 @@ for(const [width,height] of [[1440,900],[390,844],[320,700],[820,900]]){
   await page.click('.sectionTitle .next');
  }
 }
+assert.equal(await page.locator('.contacts a').last().getAttribute('href'),'https://github.com/ST10335129');
+await page.clock.install();
+await page.click('#open');
+for(let i=0;i<6;i++){
+ await page.locator('#strip button').last().click();
+ await page.clock.fastForward(9600);
+}
+await page.waitForSelector('#finale');
+await page.clock.fastForward(30000);
+await page.keyboard.press('ArrowRight');
+assert(await page.isVisible('#finale'));
+for(const width of [390,1200]){
+ await page.setViewportSize({width,height:780});
+ await page.screenshot({path:'test-results/end'+width+'.png'});
+}
+await page.click('#replay');
+assert.equal(await page.innerText('#title'),'Nexis Capital Core');
+assert.equal(await page.innerText('#step'),'SCENE 01 / 04');
+await page.keyboard.press('Escape');
 assert.deepEqual(errors,[]);
 console.log('Portfolio checks passed');
 }finally{await browser.close()}

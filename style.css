@@ -131,3 +131,18 @@ aside{padding-top:18px}
 .zoomed #large{height:auto}
 @media(max-width:800px){#zoom{max-height:40vh}}
 @media(min-width:801px){#caption{min-height:2.26em}#explain{min-height:8.25em}}
+#detail small{margin-top:5px}
+dialog.finished{width:min(94vw,900px);padding:0 3vw 4vw;overflow:auto;background:radial-gradient(ellipse at 50% 0%,#433073,transparent 65%),#0c0c20}
+.finished .presentation,.finished #strip{display:none}
+.finished #title{font:12px Consolas,monospace;letter-spacing:.15em;text-transform:uppercase;color:#dfdafa}
+#finale{text-align:center;padding:clamp(28px,5vw,60px) 5% 24px}
+#constellation,.ending-actions{display:flex;align-items:center;justify-content:center;gap:16px}
+#constellation{gap:clamp(8px,2vw,22px);margin-bottom:34px}
+#constellation svg{color:var(--tone);width:clamp(28px,5vw,52px);height:auto;padding:7px;background:#0a0a1c88;border:1px solid currentColor;border-radius:28%;box-shadow:0 0 22px color-mix(in srgb,currentColor 25%,transparent);animation:arrive .65s ease-out both;animation-delay:calc(var(--i)*85ms)}
+@keyframes arrive{from{opacity:0;transform:translateY(18px) rotate(-15deg)}}
+#finale h3{font-size:clamp(32px,5.4vw,68px);letter-spacing:-.05em;line-height:1.04;outline:none;margin:0}
+#finale em{display:block;font:italic 1.04em Georgia,serif;color:#b2f7e5}
+#finale p{margin:24px auto 12px;color:#d1cee1}
+.signature{font-weight:800;margin-bottom:32px}
+.ending-actions{flex-wrap:wrap}
+.ending-actions .primary{background:#9ef4dd}

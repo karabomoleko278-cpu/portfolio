@@ -30,7 +30,7 @@
 <div class="copy" aria-live="polite">
 <div class="label" id="field"></div><h1></h1><p id="summary"></p><div id="stack"></div>
 <div class="actions"><button class="primary" id="open"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l13-8z"/></svg>Play walkthrough</button>
-<button id="details">Project details <svg class="up"><use href="#arrow"/></svg></button></div>
+<a id="guideLink" href="guide.html#nexis">Project guide <svg class="up"><use href="#arrow"/></svg></a><button id="details" hidden>Project details <svg class="up"><use href="#arrow"/></svg></button></div>
 </div>
 <div class="visual">
 <button class="deck" aria-label="Explore slides"><span class="sheet"></span><span class="sheet"></span><span class="glass"><img id="preview" alt=""></span></button>
@@ -60,7 +60,7 @@
 <div class="bar"><h2 id="title"></h2><button class="circle" id="close" aria-label="Close">×</button></div>
 <div class="presentation">
 <button id="zoom" aria-label="Zoom screenshot"><img id="large" alt=""></button>
-<aside><div class="label" id="step"></div><h3 id="caption"></h3><p id="explain"></p><div id="detail"></div>
+<aside><div class="label" id="step"></div><h3 id="caption"></h3><p id="explain"></p><div id="detail"></div><a id="tourGuide" hidden>Read project guide →</a>
 <div class="playbar"><button class="circle prev" aria-label="Previous screen"><svg><use href="#arrow"/></svg></button><button class="primary" id="play"></button><button class="circle next" aria-label="Next screen"><svg><use href="#arrow"/></svg></button></div>
 <div class="timer"><div></div></div></aside></div>
 <div id="strip"></div>
@@ -98,12 +98,12 @@
 <dt>Data &amp; tools</dt><dd>Firestore, MongoDB, SQLite, Firebase Authentication, Docker, Git, Azure services, AWS deployments</dd>
 </dl></section>
 <section><h3>Selected projects</h3>
-<p><b>Nexis Capital Core</b> — Built a lending portal with TypeScript and Next.js. Borrowers can estimate instalments, while staff can review applications and prepare debit order batches.</p>
+<p><b><a class="cv-guide" href="https://karabomoleko278-cpu.github.io/portfolio/guide.html#nexis">Nexis Capital Core</a></b> — Built a lending portal with TypeScript and Next.js. Borrowers can estimate instalments, while staff can review applications and prepare debit order batches.</p>
 <p><b>TBBFX Intelligence</b> — Combined Python and FastAPI with JavaScript charts to explore market activity, compare backtests and examine how instruments move together.</p>
-<p><b>Smart-X IoT Mesh</b> — Used C# and Blazor to display device connections, sensor readings and alerts so operators can trace unusual activity to a device.</p>
-<p><b>HustleHub</b> — Developed a service marketplace with Node.js, Express and MongoDB to track bookings, payments and provider earnings.</p>
-<p><b>VaultQuest</b> — Used .NET MAUI and SQLite to track spending against budgets and estimate how long an account balance will last.</p>
-<p><b>EcoLoop SA</b> — Built an Android recycling app with Kotlin and Room that checks depot locations, stores offline records and issues reward vouchers.</p></section>
+<p><b><a class="cv-guide" href="https://karabomoleko278-cpu.github.io/portfolio/guide.html#smartx">Smart-X IoT Mesh</a></b> — Used C# and Blazor to display device connections, sensor readings and alerts so operators can trace unusual activity to a device.</p>
+<p><b><a class="cv-guide" href="https://karabomoleko278-cpu.github.io/portfolio/guide.html#hustlehub">HustleHub</a></b> — Developed a service marketplace with Node.js, Express and MongoDB to track bookings, payments and provider earnings.</p>
+<p><b><a class="cv-guide" href="https://karabomoleko278-cpu.github.io/portfolio/guide.html#vaultquest">VaultQuest</a></b> — Built an offline Android budget tracker in Kotlin with Room, receipt photos and spending charts.</p>
+<p><b><a class="cv-guide" href="https://karabomoleko278-cpu.github.io/portfolio/guide.html#ecoloop">EcoLoop SA</a></b> — Led the recycling app project and worked on the ASP.NET Core API, authentication and Firebase integration for offline deposit syncing.</p></section>
 <section><h3>Education <span> / Emeris Sandton</span></h3>
 <h4>Bachelor of Computer and Information Sciences in Application Development</h4>
 <p>Final year completed in 2026. Awaiting graduation between late April and May.</p>

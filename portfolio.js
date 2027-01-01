@@ -9,17 +9,6 @@ const icons=[
  'M12 2 3 6v6q0 6 9 10 9-4 9-10V6zM9 12l2 2 4-5',
  'M4 19Q0 5 21 3q1 18-14 16M2 22l13-12'
 ];
-const stories=[
- [['Loan origination portal','Borrowers can start a loan calculation, while underwriters can open their application queue.'],['Loan comparison','The revised estimate shows how changing the principal affects the monthly payment.'],['Underwriting queue','Reviewers can prioritise applications that need an exception or a closer look.'],['Debit order batches','Collections staff select a date, review the instalments in the batch and download the payment file.']],
- [['Hardware override','An operator checks the proposed device change and its risks before confirming an override.'],['Gateway overview','The dashboard groups devices and sensor trends for a single gateway.'],['Command stream','Alerts sit beside device controls so an operator can investigate a reading before responding.'],['Predictive monitoring','Trend charts put recent sensor activity in context for the team investigating an alert.']],
- [['Workspace access','Clients and service providers enter the marketplace through a shared sign-in screen.'],['Service catalogue','Clients filter technical services by category and compare available offers.'],['Order history','The client ledger ties bookings to payment and escrow records.'],['Provider earnings','The provider dashboard separates earnings from work that is still in progress.']],
- [['Account overview','The home screen puts available funds, recent activity and budget progress in one place.'],['Category budgets','Set a monthly limit for each category and see how much is left.'],['Accounts','Separate accounts keep balances organised for everyday spending.'],['Spending report','Compare spending against the monthly budget and identify the largest categories.']],
- [['Recycling dashboard','Residents track progress toward their next reward and check recent deposits.'],['Resident sign-in','The welcome screen offers a choice of sign-in methods and languages.'],['Collection map','Residents can find nearby depots and see which materials each location accepts.'],['Reward wallet','A redeemed reward produces a barcode for the resident to present at checkout.']]
-];
-projects.forEach(p=>{
- const i=gallery.findIndex(item=>item.id===p.id);
- if(i>=0)p.shots=p.shots.map(([src],j)=>[src,...stories[i][j]]);
-});
 let active=0, frame=0, playing=false, clock, overview=false;
 const project=()=>projects[active];
 const animate=(el,keyframes,duration=550)=>{
@@ -36,6 +25,9 @@ function select(i){
  active=(i+projects.length)%projects.length;
  const p=project();
  document.documentElement.style.setProperty('--mint',colors[active]);
+ $('#guideLink').hidden=p.id==='tbbfx';
+ $('#details').hidden=p.id!=='tbbfx';
+ $('#guideLink').href='guide.html#'+p.id;
  $('#field').textContent='Project '+pad(active+1)+' / 06   ·   '+p.field;
  $('h1').innerHTML=p.title[0]+' <span>'+p.title[1]+'</span>';
  $('#summary').textContent=p.summary;
@@ -136,7 +128,9 @@ function setupTitle(){
  $('#title').textContent=p.name;
  $('#detail').innerHTML='<p>'+p.detail+'</p><b>'+p.stack.join(' · ')+'</b>'+
   (p.website?'<a href="'+p.website+'" target="_blank" rel="noopener">Open website ↗</a>':'')+
-  (p.readme?'<a href="'+p.readme+'" target="_blank" rel="noopener">Read project README ↗</a><small>School GitHub access may be required.</small>':'');
+  (p.id!=='tbbfx'?'<a href="guide.html#'+p.id+'">Read project guide →</a>':'');
+ $('#tourGuide').hidden=p.id==='tbbfx';
+ $('#tourGuide').href='guide.html#'+p.id;
 }
 function openTour(play,details=false){
  tourStart=active;
